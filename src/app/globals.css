@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
+/* ============================================================
+   ASCENDUM DESIGN SYSTEM — TOKENS
+   Source of truth: code. Figma mirrors these values.
+
+   Collection map:
+     Brand          → --brand-*       (primitives, 1 mode)
+     Website Styles → --*             (semantic, Light/Dark)
+     Website Metrics→ --*             (responsive, Desktop/Mobile)
+   ============================================================ */
+
+/* ── Brand primitives (never use in components directly) ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-midnight:           #212121;
+  --brand-milkyway:           #f5f5f5;
+  --brand-white:              #ffffff;
+  --brand-black:              #000000;
+  --brand-mid-grey:           #8b8b8b;
+
+  /* Department accent colors */
+  --brand-dept-digital:       #bbb5b1;
+  --brand-dept-talent:        #89cff0;
+  --brand-dept-mortgages:     #ca86ff;
+  --brand-dept-products:      #de4b54;
+
+  /* Team gradient (Products → Mortgages → Talent → Digital) */
+  --brand-gradient-team:      linear-gradient(
+    21.9deg,
+    #de4b54 8.49%,
+    #ca86ff 22.33%,
+    #89cff0 50.61%,
+    #bbb5b1 94.74%
+  );
+  --brand-gradient-digital:   linear-gradient(135deg, #bbb5b1 0%, #8b8b8b 100%);
+  --brand-gradient-talent:    linear-gradient(135deg, #89cff0 0%, #4ba8cc 100%);
+  --brand-gradient-mortgages: linear-gradient(135deg, #ca86ff 0%, #a050e0 100%);
+  --brand-gradient-products:  linear-gradient(135deg, #de4b54 0%, #b02a32 100%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Website Styles — Light Mode (default) ── */
+:root {
+  --background:               var(--brand-milkyway);
+  --text:                     var(--brand-midnight);
+  --link:                     var(--brand-midnight);
+  --icon:                     var(--brand-midnight);
+  --quote-line:               var(--brand-mid-grey);
+  --container-fill:           var(--brand-white);
+
+  /* Button (outlined by default) */
+  --button-fill:              transparent;
+  --button-stroke:            var(--brand-midnight);
+  --button-label:             var(--brand-midnight);
+
+  /* Button hover/focus/disabled states */
+  --button-fill-hover:        var(--brand-midnight);
+  --button-stroke-hover:      var(--brand-midnight);
+  --button-label-hover:       var(--brand-milkyway);
+  --button-fill-disabled:     transparent;
+  --button-stroke-disabled:   var(--brand-mid-grey);
+  --button-label-disabled:    var(--brand-mid-grey);
+
+  /* Inverted (dark section) */
+  --inverted-background:      var(--brand-midnight);
+  --inverted-text:            var(--brand-milkyway);
+  --inverted-icon:            var(--brand-milkyway);
+  --inverted-quote-line:      var(--brand-white);
+  --inverted-button-fill:     transparent;
+  --inverted-button-stroke:   var(--brand-milkyway);
+  --inverted-button-label:    var(--brand-milkyway);
+  --inverted-button-fill-hover:   var(--brand-milkyway);
+  --inverted-button-stroke-hover: var(--brand-milkyway);
+  --inverted-button-label-hover:  var(--brand-midnight);
+
+  /* Form */
+  --form-text:                var(--brand-midnight);
+  --form-placeholder:         var(--brand-mid-grey);
+  --form-border:              var(--brand-midnight);
+  --form-border-focus:        var(--brand-midnight);
 }
 
+/* ── Website Styles — Dark Mode ── */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background:             var(--brand-midnight);
+    --text:                   var(--brand-milkyway);
+    --link:                   var(--brand-milkyway);
+    --icon:                   var(--brand-milkyway);
+    --container-fill:         #2a2a2a;
+
+    --button-fill:            transparent;
+    --button-stroke:          var(--brand-milkyway);
+    --button-label:           var(--brand-milkyway);
+    --button-fill-hover:      var(--brand-milkyway);
+    --button-stroke-hover:    var(--brand-milkyway);
+    --button-label-hover:     var(--brand-midnight);
+
+    --inverted-background:    var(--brand-milkyway);
+    --inverted-text:          var(--brand-midnight);
+    --inverted-icon:          var(--brand-midnight);
+    --inverted-button-fill:   transparent;
+    --inverted-button-stroke: var(--brand-midnight);
+    --inverted-button-label:  var(--brand-midnight);
+
+    --form-text:              var(--brand-milkyway);
+    --form-border:            var(--brand-milkyway);
   }
 }
 
+/* ── Website Metrics — Desktop (default) ── */
+:root {
+  /* Container */
+  --container-width:          1174px;
+  --container-half-width:     587px;
+  --container-radius:         20px;
+
+  /* Padding scale */
+  --container-padding-none:   0px;
+  --container-padding-extra-tiny: 8px;
+  --container-padding-tiny:   16px;
+  --container-padding-small:  32px;
+  --container-padding-normal: 48px;
+  --container-padding-large:  96px;
+  --container-padding-huge:   288px;
+
+  /* Full width */
+  --full-width-width:         1366px;
+  --full-width-half-width:    683px;
+  --full-width-triple-grid:   227px;
+  --full-width-radius:        0px;
+
+  /* Button */
+  --button-padding:           16px;
+  --button-radius:            0px;
+
+  /* Field */
+  --field-radius:             4px;
+  --field-padding-h:          16px;
+  --field-padding-v:          8px;
+
+  /* Columns */
+  --columns-gap:              32px;
+  --columns-one:              982px;
+  --columns-two:              571px;
+  --columns-three:            370px;
+  --columns-four:             268px;
+  --columns-five:             206px;
+  --columns-six:              169px;
+
+  /* Misc */
+  --body-icon:                64px;
+  --breakpoint:               1366px;
+
+  /* Unique */
+  --unique-contact-width:     680px;
+}
+
+/* ── Website Metrics — Mobile ── */
+@media (max-width: 768px) {
+  :root {
+    --container-width:          264px;
+    --container-half-width:     132px;
+
+    --container-padding-extra-tiny: 8px;
+    --container-padding-tiny:   12px;
+    --container-padding-small:  24px;
+    --container-padding-normal: 32px;
+    --container-padding-large:  48px;
+    --container-padding-huge:   96px;
+
+    --full-width-width:         360px;
+    --full-width-half-width:    360px;
+    --full-width-triple-grid:   118px;
+
+    --button-padding:           12px;
+
+    --columns-one:              264px;
+    --columns-two:              264px;
+    --columns-three:            264px;
+    --columns-four:             264px;
+    --columns-five:             264px;
+    --columns-six:              116px;
+
+    --body-icon:                48px;
+    --unique-contact-width:     264px;
+  }
+}
+
+/* ── Typography ── */
+@theme inline {
+  --font-sans: "Barlow", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Tailwind token aliases ── */
+@theme inline {
+  /* Colors */
+  --color-background:         var(--background);
+  --color-text:               var(--text);
+  --color-link:               var(--link);
+  --color-inverted-bg:        var(--inverted-background);
+  --color-inverted-text:      var(--inverted-text);
+  --color-brand-midnight:     var(--brand-midnight);
+  --color-brand-milkyway:     var(--brand-milkyway);
+  --color-brand-mid-grey:     var(--brand-mid-grey);
+  --color-brand-digital:      var(--brand-dept-digital);
+  --color-brand-talent:       var(--brand-dept-talent);
+  --color-brand-mortgages:    var(--brand-dept-mortgages);
+  --color-brand-products:     var(--brand-dept-products);
+
+  /* Border radius */
+  --radius-container:         var(--container-radius);
+  --radius-button:            var(--button-radius);
+  --radius-field:             var(--field-radius);
+  --radius-none:              0px;
+
+  /* Spacing */
+  --spacing-none:             var(--container-padding-none);
+  --spacing-extra-tiny:       var(--container-padding-extra-tiny);
+  --spacing-tiny:             var(--container-padding-tiny);
+  --spacing-small:            var(--container-padding-small);
+  --spacing-normal:           var(--container-padding-normal);
+  --spacing-large:            var(--container-padding-large);
+  --spacing-huge:             var(--container-padding-huge);
 }
